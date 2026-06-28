@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /APP_Samsom/
+
+# Ne pas réécrire les fichiers/dossiers qui existent réellement
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Tout rediriger vers index.php
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
